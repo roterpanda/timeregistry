@@ -13,13 +13,15 @@ jobs:
   next-tests:
     runs-on: ubuntu-latest
     env:
-      FRONTEND_WEB_SECRET: $({ secrets.WEB_SECRET })
+      FRONTEND_WEB_SECRET: ${{ secrets.WEB_SECRET }}
 
     steps:
       - name: Checkout repo
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
       - name: Setup node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
           node-version: 24
       - name: Install dependencies
