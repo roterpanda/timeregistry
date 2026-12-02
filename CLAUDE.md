@@ -8,7 +8,7 @@ TimeRegistry is a full-stack time tracking application with a Laravel 12 backend
 
 ## Architecture
 
-- **Backend** (`/backend/`): Laravel 12 (PHP 8.2+), SQLite database, Laravel Sanctum session-based auth with CSRF tokens
+- **Backend** (`/backend/`): Laravel 12 (PHP 8.4+), SQLite database, Laravel Sanctum session-based auth with CSRF tokens
 - **Frontend** (`/frontend-web/`): Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS 4, Radix UI components
 - **E2E Tests** (`/e2e/`): Playwright tests against both running services
 
