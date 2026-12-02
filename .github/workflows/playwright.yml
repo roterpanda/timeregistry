@@ -14,11 +14,13 @@ jobs:
       FRONTEND_WEB_SECRET: ${{ secrets.WEB_SECRET }}
       NEXT_PUBLIC_API_URL: http://localhost:8000
     steps:
-    - uses: actions/checkout@v4
-    - uses: shivammathur/setup-php@15c43e89cdef867065b0213be354c2841860869e
+    - uses: actions/checkout@v7
+      with:
+        persist-credentials: false
+    - uses: shivammathur/setup-php@4424c9aab975b57bd706ee5a39c6b4334d6e4f60 # 2.40.0
       with:
         php-version: '8.4'
-    - uses: actions/setup-node@v4
+    - uses: actions/setup-node@v7
       with:
         node-version: lts/*
     - name: Install dependencies
@@ -61,7 +63,7 @@ jobs:
       working-directory: frontend-web
     - name: Run Playwright tests
       run: npx playwright test
-    - uses: actions/upload-artifact@v4
+    - uses: actions/upload-artifact@v7
       if: ${{ !cancelled() }}
       with:
         name: playwright-report
